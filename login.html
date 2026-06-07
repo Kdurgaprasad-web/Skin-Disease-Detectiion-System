@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    margin: 0;
+    padding: 0;
+}
+
+/* Card */
+.container {
+    width: 350px;
+    margin: 100px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+/* Inputs */
+input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+/* Button */
+.login-btn {
+    background: linear-gradient(135deg, #4CAF50, #2e7d32);
+    color: white;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    background: linear-gradient(135deg, #43a047, #1b5e20);
+    transform: scale(1.05);
+}
+
+/* Link */
+a {
+    text-decoration: none;
+    color: #2a5298;
+    font-weight: bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🔐 Login</h2>
+
+<form method="POST">
+
+<input type="text" name="username" placeholder="Enter Username" required>
+<br>
+
+<input type="password" name="password" placeholder="Enter Password" required>
+<br>
+
+<button class="login-btn">Login</button>
+
+</form>
+
+<br>
+
+<p>Don't have an account?  
+<a href="/register">Register</a></p>
+
+</div>
+
+</body>
+</html>

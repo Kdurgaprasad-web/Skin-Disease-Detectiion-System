@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Skin Disease Detection</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(135deg,#1e3c72,#2a5298);
+    margin: 0;
+    padding: 0;
+}
+
+/* Main Card */
+.container {
+    width: 650px;
+    margin: 60px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+/* Header */
+h2 {
+    margin-bottom: 10px;
+}
+
+.top-bar {
+    margin-bottom: 15px;
+}
+
+.top-bar a {
+    margin: 0 10px;
+    text-decoration: none;
+    color: #2a5298;
+    font-weight: bold;
+}
+
+/* Buttons */
+button {
+    padding: 10px 20px;
+    background: #ff7f00;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+/* Upload Button */
+input[type="file"] {
+    display: none;
+}
+
+.upload {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #6c5ce7;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+/* Image */
+img {
+    width: 100%;
+    max-height: 300px;
+    object-fit: cover;
+    margin-top: 15px;
+    border-radius: 8px;
+}
+
+/* Result Box */
+.result-box {
+    background: #f1f3f6;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 8px;
+    text-align: left;
+}
+
+/* Labels */
+.label {
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🤖 AI Skin Disease Detection</h2>
+
+<h3>Welcome {{ user }}</h3>
+
+<div class="top-bar">
+<a href="/logout">Logout</a> |
+<a href="/history">View History</a>
+</div>
+
+<!-- STEP 1: Start Button -->
+{% if not show_form %}
+<form method="POST">
+    <button name="start" value="1">Start Detection</button>
+</form>
+{% endif %}
+
+<!-- STEP 2: Upload Section -->
+{% if show_form %}
+<form method="POST" enctype="multipart/form-data">
+
+<label class="upload">
+Choose Image
+<input type="file" name="file" required>
+</label>
+
+<br>
+
+<button type="submit">Analyze</button>
+
+</form>
+{% endif %}
+
+<!-- Image Preview -->
+{% if img_path %}
+<img src="{{ img_path }}">
+{% endif %}
+
+<!-- Result -->
+{% if result %}
+<div class="result-box">
+<span class="label">Prediction:</span> {{ result }} <br>
+<span class="label">Confidence:</span> {{ confidence }} <br>
+<span class="label">Risk Level:</span> {{ risk }} <br>
+<span class="label">Image Quality:</span> {{ quality }}
+</div>
+{% endif %}
+
+</div>
+
+</body>
+</html>
